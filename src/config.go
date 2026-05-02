@@ -69,7 +69,8 @@ type ServerConfig struct {
 	} `mapstructure:"default" yaml:"default"`
 	BufferSize int     `mapstructure:"buffer-size" yaml:"buffer-size"`
 	SleepTime  float32 `mapstructure:"sleep-time" yaml:"sleep-time"` //重新连接的间隔，单位秒
-	Debug      bool    `mapstructure:"debug" yaml:"debug"`
+	Debug       bool    `mapstructure:"debug" yaml:"debug"`
+	SuperAdmin  []int64 `mapstructure:"super-admin" yaml:"super-admin"`
 }
 type BotAppsConfig struct {
 	Name           string        `mapstructure:"name" yaml:"name"`

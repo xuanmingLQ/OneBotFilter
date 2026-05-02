@@ -16,6 +16,7 @@ server:
   buffer-size: 4096 # 缓冲区大小
   sleep-time: 5  #当连接bot应用端失败时，等待多久之后重新连接
   debug: false   #debug模式，一般为false，当你需要显示所有从onebot客户端发来的消息时，给它改为true
+  super-admin: [ 100000000 ] # 超级管理员QQ号列表，超管的消息会无视所有过滤器，直接放行
 
 bot-apps:  #bot应用端配置
   # CASE 1：简洁配置示例（旧版本配置，filter 仅对 group 生效）
