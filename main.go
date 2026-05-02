@@ -45,6 +45,9 @@ func main() {
 	upgrader.ReadBufferSize = filter.CONFIG.Server.BufferSize
 	upgrader.WriteBufferSize = filter.CONFIG.Server.BufferSize
 	http.HandleFunc(filter.CONFIG.Server.Suffix, handleLocal)
+	if len(filter.CONFIG.Server.SuperAdmin) > 0 {
+		log.Printf("超级管理员：%v\n", filter.CONFIG.Server.SuperAdmin)
+	}
 	go func() {
 		for _, bacfg := range filter.CONFIG.BotApps {
 			go filter.WsClientHandler(wss, bacfg)

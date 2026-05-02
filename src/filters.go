@@ -32,6 +32,12 @@ type MessageFilter struct {
 }
 
 func (f *Filter) Filter(onebotMessage *OneBotMessage) bool {
+	// 超级管理员消息直接放行所有过滤器
+	if slices.Contains(CONFIG.Server.SuperAdmin, onebotMessage.Partial.UserId) {
+		log.Printf("%s：超级管理员QQ %d 的消息，直接放行：%s\n", f.Name, onebotMessage.Partial.UserId, onebotMessage.Partial.RawMessage)
+		return true
+	}
+
 	var usedFilter *MessageFilter
 
 	switch onebotMessage.Partial.MessageType {
